@@ -1,0 +1,1274 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0a07">
+<title>BILORA VAULT - Digital Asset Library</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+ --bg:#0b0a07;
+ --card:#17150f;
+ --gold:#d6ad55;
+ --gold2:#f4d58a;
+ --muted:#958b76;
+ --border:#3b301c;
+}
+
+body{
+ background:var(--bg);
+ color:#f5f0e5;
+ font-family:'Outfit',sans-serif;
+ min-height:100vh;
+}
+
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+
+/* INTRO */
+
+#introScreen{
+ position:fixed;
+ inset:0;
+ z-index:99999;
+ background:radial-gradient(ellipse at center,#1b160c,#080806 70%);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ transition:opacity .8s,visibility .8s;
+}
+
+#introScreen.hide{
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+}
+
+.intro-content{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ animation:introReveal 1.3s ease both;
+}
+
+.intro-logo{
+ width:120px;
+ height:120px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ border-radius:50%;
+ background:radial-gradient(circle at 35% 25%,#49371c,#171108 70%);
+ border:1px solid #b48a3d;
+ box-shadow:0 0 35px #d6ad5530,inset 0 0 25px #d6ad5520;
+ animation:logoFloat 3s ease-in-out infinite;
+}
+
+.monogram-ring{
+ position:absolute;
+ inset:-12px;
+ border:1px solid transparent;
+ border-top-color:#f4d58a;
+ border-right-color:#98712f;
+ border-radius:50%;
+ animation:orbitSpin 4s linear infinite;
+}
+
+.monogram-ring:after{
+ content:"";
+ position:absolute;
+ width:7px;
+ height:7px;
+ background:#ffe5a1;
+ border-radius:50%;
+ top:12px;
+ right:14px;
+ box-shadow:0 0 15px #f4d58a;
+}
+
+.monogram-b{
+ font-size:83px;
+ font-weight:800;
+ font-style:italic;
+ background:linear-gradient(135deg,#896021,#ffe9ad,#bd8e36,#fff1c4);
+ background-size:200% 200%;
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ animation:goldShine 3s linear infinite;
+}
+
+.intro-title{
+ margin-top:37px;
+ font-size:clamp(27px,6vw,40px);
+ font-weight:800;
+ letter-spacing:5px;
+ background:linear-gradient(90deg,#98702d,#ffe4a2,#c2943d);
+ background-size:200% auto;
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ animation:goldShine 3s linear infinite;
+ text-align:center;
+}
+
+.intro-subtitle{
+ color:#a99469;
+ font-size:9px;
+ letter-spacing:4px;
+ margin-top:12px;
+ text-align:center;
+}
+
+.intro-loader{
+ width:155px;
+ height:3px;
+ background:#302817;
+ margin-top:35px;
+ overflow:hidden;
+ border-radius:5px;
+}
+
+.intro-loader-bar{
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#a77c2d,#ffe5a1);
+ box-shadow:0 0 12px #e7bd67;
+ animation:loadingGold 2.5s ease forwards;
+}
+
+.intro-status{
+ color:#8b7955;
+ font-size:9px;
+ letter-spacing:2px;
+ margin-top:14px;
+}
+
+@keyframes introReveal{
+ from{opacity:0;transform:translateY(25px) scale(.9)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes logoFloat{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-9px)}
+}
+@keyframes orbitSpin{to{transform:rotate(360deg)}}
+@keyframes goldShine{to{background-position:200% center}}
+@keyframes loadingGold{to{width:100%}}
+
+/* HEADER */
+
+header{
+ height:75px;
+ padding:0 7%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid var(--border);
+ background:#100e09;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+
+.logo{
+ font-size:21px;
+ font-weight:800;
+ letter-spacing:2px;
+ color:var(--gold);
+}
+
+.logo span{color:#fff}
+
+nav{display:flex;gap:28px}
+
+nav a{
+ color:var(--muted);
+ text-decoration:none;
+ font-size:13px;
+}
+
+nav a:hover{color:var(--gold)}
+
+.admin-btn{
+ background:linear-gradient(135deg,#a77c2d,#f2d28a);
+ border:0;
+ color:#181208;
+ padding:10px 19px;
+ border-radius:8px;
+ font-size:12px;
+ font-weight:800;
+}
+
+/* MAIN */
+
+main{
+ max-width:1100px;
+ margin:auto;
+ padding:50px 22px;
+}
+
+.hero{
+ text-align:center;
+ padding:45px 0 35px;
+}
+
+.eyebrow{
+ font-size:11px;
+ color:var(--gold);
+ letter-spacing:4px;
+ margin-bottom:20px;
+}
+
+h1{
+ font-size:clamp(35px,7vw,62px);
+ line-height:1.12;
+ font-weight:800;
+}
+
+h1 span{
+ background:linear-gradient(90deg,#a77c2d,#ffe4a2,#b68a35);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+
+.description{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.8;
+ max-width:470px;
+ margin:18px auto 27px;
+}
+
+/* SEARCH */
+
+.search{
+ display:flex;
+ max-width:520px;
+ margin:auto;
+ background:#18160f;
+ border:1px solid var(--border);
+ padding:5px;
+ border-radius:10px;
+}
+
+.search:focus-within{border-color:var(--gold)}
+
+.search input{
+ flex:1;
+ min-width:0;
+ border:0;
+ outline:0;
+ background:transparent;
+ color:white;
+ padding:12px;
+ font-size:13px;
+}
+
+.search button{
+ background:linear-gradient(135deg,#a77c2d,#f1d18a);
+ color:#191207;
+ border:0;
+ border-radius:7px;
+ padding:0 20px;
+ font-weight:700;
+}
+
+/* STATS */
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin:40px 0;
+}
+
+.stat{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:20px;
+ transition:.25s;
+}
+
+.stat:hover{
+ border-color:#a77c2d;
+ transform:translateY(-3px);
+}
+
+.stat-icon{
+ color:var(--gold);
+ font-size:20px;
+ margin-bottom:12px;
+}
+
+.stat strong{
+ display:block;
+ color:var(--gold2);
+ font-size:26px;
+}
+
+.stat small{
+ color:var(--muted);
+ font-size:11px;
+}
+
+/* SECTION */
+
+.section-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin:38px 0 18px;
+}
+
+.section-head h2{font-size:19px}
+
+.section-head span{
+ color:var(--gold);
+ font-size:11px;
+ letter-spacing:1px;
+}
+
+/* CATEGORY */
+
+.categories{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+}
+
+.cat{
+ padding:10px 16px;
+ border:1px solid var(--border);
+ border-radius:8px;
+ background:#17150f;
+ color:#c9c0ac;
+ font-size:12px;
+}
+
+.cat:hover{border-color:var(--gold)}
+
+.cat.active{
+ color:var(--gold2);
+ border-color:var(--gold);
+ background:#302513;
+}
+
+/* COLLECTION */
+
+.collection-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+
+.asset-card{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:19px;
+ transition:.25s;
+ overflow:hidden;
+}
+
+.asset-card:hover{
+ border-color:var(--gold);
+ transform:translateY(-3px);
+}
+
+.asset-icon{
+ width:42px;
+ height:42px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:10px;
+ background:#302513;
+ color:var(--gold2);
+ font-size:20px;
+ margin-bottom:15px;
+}
+
+.asset-card h3{
+ font-size:15px;
+ margin-bottom:8px;
+ overflow-wrap:anywhere;
+}
+
+.asset-card p{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.6;
+ margin-bottom:15px;
+}
+
+.asset-category{
+ display:inline-block;
+ color:var(--gold2);
+ background:#302513;
+ border:1px solid var(--border);
+ border-radius:5px;
+ padding:5px 8px;
+ font-size:10px;
+ margin-bottom:15px;
+}
+
+.asset-open{
+ display:block;
+ text-align:center;
+ padding:10px;
+ background:linear-gradient(135deg,#a77c2d,#f1d18a);
+ color:#191207;
+ border-radius:7px;
+ text-decoration:none;
+ font-size:11px;
+ font-weight:800;
+}
+
+.empty{
+ border:1px dashed #594523;
+ background:var(--card);
+ border-radius:14px;
+ padding:48px 15px;
+ text-align:center;
+ grid-column:1/-1;
+}
+
+.empty-icon{
+ font-size:38px;
+ color:var(--gold);
+ margin-bottom:15px;
+}
+
+.empty h3{
+ font-size:16px;
+ margin-bottom:8px;
+}
+
+.empty p{
+ font-size:12px;
+ color:var(--muted);
+}
+
+/* FOOTER */
+
+footer{
+ border-top:1px solid var(--border);
+ text-align:center;
+ color:var(--muted);
+ font-size:11px;
+ padding:25px;
+}
+
+/* ADMIN MODAL */
+
+.admin-overlay{
+ position:fixed;
+ inset:0;
+ z-index:10000;
+ background:#000c;
+ backdrop-filter:blur(12px);
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+
+.admin-overlay.show{display:flex}
+
+.admin-box{
+ width:100%;
+ max-width:490px;
+ max-height:90vh;
+ overflow-y:auto;
+ background:#17150f;
+ border:1px solid var(--gold);
+ border-radius:16px;
+ padding:24px;
+ box-shadow:0 15px 60px #0009;
+}
+
+.admin-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:25px;
+}
+
+.admin-heading h2{
+ color:var(--gold2);
+ font-size:20px;
+}
+
+.close-admin{
+ background:none;
+ border:0;
+ color:#aaa;
+ font-size:27px;
+}
+
+.admin-field{margin-bottom:15px}
+
+.admin-field label{
+ display:block;
+ color:var(--gold2);
+ font-size:12px;
+ margin-bottom:8px;
+}
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea{
+ width:100%;
+ padding:12px;
+ background:#0c0b08;
+ border:1px solid var(--border);
+ border-radius:8px;
+ outline:none;
+ color:white;
+ font-size:13px;
+}
+
+.admin-field textarea{
+ resize:vertical;
+ min-height:70px;
+}
+
+.admin-field input:focus,
+.admin-field select:focus,
+.admin-field textarea:focus{
+ border-color:var(--gold);
+}
+
+.admin-submit{
+ width:100%;
+ padding:13px;
+ border:0;
+ border-radius:8px;
+ background:linear-gradient(135deg,#a77c2d,#f4d58a);
+ color:#171108;
+ font-weight:800;
+ margin-top:5px;
+}
+
+.admin-note{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.6;
+ margin-top:15px;
+}
+
+.admin-message{
+ font-size:12px;
+ color:var(--gold2);
+ margin-top:12px;
+}
+
+.admin-dashboard{display:none}
+.admin-dashboard.show{display:block}
+
+.admin-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:20px;
+}
+
+.admin-top h3{
+ color:var(--gold2);
+ font-size:16px;
+}
+
+.logout-btn{
+ border:1px solid var(--border);
+ background:#211b10;
+ color:var(--gold2);
+ padding:8px 12px;
+ border-radius:7px;
+ font-size:11px;
+}
+
+.admin-add{
+ width:100%;
+ padding:13px;
+ border:1px solid var(--gold);
+ background:#302513;
+ color:var(--gold2);
+ border-radius:8px;
+ font-weight:700;
+ margin-bottom:15px;
+}
+
+.admin-list{
+ display:flex;
+ flex-direction:column;
+ gap:10px;
+}
+
+.admin-item{
+ background:#100e09;
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:13px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+}
+
+.admin-item h4{
+ font-size:13px;
+ overflow-wrap:anywhere;
+}
+
+.admin-item p{
+ color:var(--muted);
+ font-size:10px;
+ margin-top:5px;
+}
+
+.delete-btn{
+ background:#3a1913;
+ color:#ffaaa0;
+ border:1px solid #6a3025;
+ border-radius:6px;
+ padding:8px 10px;
+ font-size:10px;
+ flex-shrink:0;
+}
+
+.cancel-btn{
+ width:100%;
+ padding:11px;
+ margin-top:9px;
+ border:1px solid var(--border);
+ background:transparent;
+ color:#aaa;
+ border-radius:8px;
+}
+
+.hidden{display:none!important}
+
+/* RESPONSIVE */
+
+@media(max-width:700px){
+ .collection-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:650px){
+ header{padding:0 17px;height:67px}
+ nav{display:none}
+ main{padding:30px 17px}
+ .stats{gap:8px}
+ .stat{padding:13px}
+ .stat strong{font-size:21px}
+ .stat small{font-size:10px}
+ .admin-btn{padding:9px 12px}
+}
+
+@media(max-width:430px){
+ .collection-grid{grid-template-columns:1fr}
+ .section-head h2{font-size:17px}
+ .section-head span{font-size:9px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<div id="introScreen">
+ <div class="intro-content">
+  <div class="intro-logo">
+   <div class="monogram-ring"></div>
+   <div class="monogram-b">B</div>
+  </div>
+  <h1 class="intro-title">BILORA VAULT</h1>
+  <p class="intro-subtitle">YOUR DIGITAL ASSET LIBRARY</p>
+  <div class="intro-loader">
+   <div class="intro-loader-bar"></div>
+  </div>
+  <span class="intro-status">PREPARING YOUR EXPERIENCE...</span>
+ </div>
+</div>
+
+<!-- HEADER -->
+
+<header>
+ <div class="logo">BILORA <span>VAULT</span></div>
+
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#categories">Categories</a>
+  <a href="#collection">Collection</a>
+ </nav>
+
+ <button class="admin-btn" onclick="openAdmin()">
+  ADMIN
+ </button>
+</header>
+
+<!-- MAIN -->
+
+<main id="home">
+
+ <section class="hero">
+  <div class="eyebrow">✦ YOUR DIGITAL ASSET LIBRARY ✦</div>
+
+  <h1>
+   WELCOME TO<br>
+   <span>BILORA VAULT</span>
+  </h1>
+
+  <p class="description">
+   Discover, store and explore your digital creations.
+   All your APKs and websites in one place.
+  </p>
+
+  <div class="search">
+   <input id="searchInput" type="text"
+    placeholder="Search APK or website...">
+   <button onclick="searchItems()">Search</button>
+  </div>
+ </section>
+
+ <!-- STATS -->
+
+ <section class="stats">
+  <div class="stat">
+   <div class="stat-icon">◈</div>
+   <strong id="apkCount">0</strong>
+   <small>APK Applications</small>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">◎</div>
+   <strong id="webCount">0</strong>
+   <small>Websites</small>
+  </div>
+
+  <div class="stat">
+   <div class="stat-icon">◇</div>
+   <strong id="totalCount">0</strong>
+   <small>Total Collection</small>
+  </div>
+ </section>
+
+ <!-- CATEGORIES -->
+
+ <section id="categories">
+  <div class="section-head">
+   <h2>Categories</h2>
+   <span>EXPLORE COLLECTION</span>
+  </div>
+
+  <div class="categories">
+   <button class="cat active" data-category="All">All</button>
+   <button class="cat" data-category="Android APK">Android APK</button>
+   <button class="cat" data-category="Websites">Websites</button>
+   <button class="cat" data-category="Tools">Tools</button>
+   <button class="cat" data-category="Other">Other</button>
+  </div>
+ </section>
+
+ <!-- COLLECTION -->
+
+ <section id="collection">
+  <div class="section-head">
+   <h2>My Collection</h2>
+   <span id="collectionLabel">YOUR LIBRARY</span>
+  </div>
+
+  <div class="collection-grid" id="publicAssetGrid"></div>
+ </section>
+
+</main>
+
+<footer>
+ © 2026 BILORA VAULT · YOUR DIGITAL ASSET LIBRARY
+</footer>
+
+<!-- ADMIN PANEL -->
+
+<div class="admin-overlay" id="adminOverlay">
+
+ <div class="admin-box">
+
+  <div class="admin-heading">
+   <h2>BILORA ADMIN</h2>
+   <button class="close-admin" onclick="closeAdmin()">×</button>
+  </div>
+
+  <!-- LOGIN -->
+
+  <div id="adminLogin">
+   <div class="admin-field">
+    <label>ADMIN PASSWORD</label>
+    <input type="password" id="adminPassword"
+     placeholder="Enter admin password">
+   </div>
+
+   <button class="admin-submit" onclick="loginAdmin()">
+    LOGIN DASHBOARD
+   </button>
+
+   <p class="admin-note">
+    Private administration area.
+   </p>
+
+   <p class="admin-message" id="loginMessage"></p>
+  </div>
+
+  <!-- DASHBOARD -->
+
+  <div class="admin-dashboard" id="adminDashboard">
+
+   <div class="admin-top">
+    <h3>Dashboard Overview</h3>
+    <button class="logout-btn" onclick="logoutAdmin()">LOGOUT</button>
+   </div>
+
+   <button class="admin-add" onclick="toggleAddForm()">
+    + ADD NEW COLLECTION
+   </button>
+
+   <!-- ADD FORM -->
+
+   <div id="addForm" class="hidden">
+
+    <div class="admin-field">
+     <label>Asset Name</label>
+     <input id="assetName" placeholder="Enter asset name">
+    </div>
+
+    <div class="admin-field">
+     <label>Category</label>
+     <select id="assetCategory">
+      <option value="Android APK">Android APK</option>
+      <option value="Websites">Websites</option>
+      <option value="Tools">Tools</option>
+      <option value="Other">Other</option>
+     </select>
+    </div>
+
+    <div class="admin-field">
+     <label>Description</label>
+     <textarea id="assetDescription"
+      placeholder="Write a short description..."></textarea>
+    </div>
+
+    <div class="admin-field">
+     <label>Asset Link</label>
+     <input id="assetLink"
+      placeholder="https://example.com">
+    </div>
+
+    <button class="admin-submit" onclick="saveAsset()">
+     SAVE COLLECTION
+    </button>
+
+    <button class="cancel-btn" onclick="toggleAddForm()">
+     CANCEL
+    </button>
+
+    <p class="admin-message" id="saveMessage"></p>
+
+   </div>
+
+   <div class="section-head">
+    <h2>Manage Assets</h2>
+   </div>
+
+   <div class="admin-list" id="adminAssetList"></div>
+
+  </div>
+ </div>
+</div>
+
+<script>
+
+/* =========================
+   CONFIGURATION
+========================= */
+
+// DEMO PASSWORD - bukan keamanan untuk website publik
+const ADMIN_PASSWORD = "BILORA2026";
+
+let assets = loadAssets();
+let activeCategory = "All";
+let currentSearch = "";
+
+/* STORAGE */
+
+function loadAssets(){
+ try{
+  const data = JSON.parse(
+   localStorage.getItem("bilora_assets") || "[]"
+  );
+  return Array.isArray(data)?data:[];
+ }catch(error){
+  return [];
+ }
+}
+
+function saveStorage(){
+ try{
+  localStorage.setItem("bilora_assets",JSON.stringify(assets));
+  return true;
+ }catch(error){
+  alert("Penyimpanan browser penuh atau tidak tersedia.");
+  return false;
+ }
+}
+
+/* SECURITY HELPERS */
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,char=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[char]));
+}
+
+function validURL(value){
+ try{
+  const url = new URL(value);
+  return url.protocol==="https:" || url.protocol==="http:";
+ }catch(error){
+  return false;
+ }
+}
+
+/* ADMIN OPEN / CLOSE */
+
+function openAdmin(){
+ document.getElementById("adminOverlay").classList.add("show");
+ document.getElementById("loginMessage").textContent="";
+}
+
+function closeAdmin(){
+ document.getElementById("adminOverlay").classList.remove("show");
+}
+
+/* LOGIN */
+
+function loginAdmin(){
+
+ const password=document.getElementById("adminPassword").value;
+
+ if(password===ADMIN_PASSWORD){
+
+  document.getElementById("adminLogin").style.display="none";
+  document.getElementById("adminDashboard").classList.add("show");
+
+  renderAdminAssets();
+
+ }else{
+
+  document.getElementById("loginMessage").textContent=
+   "Password salah. Silakan coba lagi.";
+
+ }
+
+}
+
+document.getElementById("adminPassword")
+ .addEventListener("keydown",event=>{
+  if(event.key==="Enter")loginAdmin();
+ });
+
+/* LOGOUT */
+
+function logoutAdmin(){
+
+ document.getElementById("adminLogin").style.display="block";
+ document.getElementById("adminDashboard").classList.remove("show");
+ document.getElementById("adminPassword").value="";
+ document.getElementById("loginMessage").textContent="";
+
+}
+
+/* FORM */
+
+function toggleAddForm(){
+ document.getElementById("addForm").classList.toggle("hidden");
+}
+
+/* SAVE ASSET */
+
+function saveAsset(){
+
+ const name=document.getElementById("assetName").value.trim();
+ const category=document.getElementById("assetCategory").value;
+ const description=document.getElementById("assetDescription").value.trim();
+ const link=document.getElementById("assetLink").value.trim();
+
+ if(!name || !link){
+  alert("Nama dan link wajib diisi!");
+  return;
+ }
+
+ if(!validURL(link)){
+  alert("Masukkan link yang valid dengan http:// atau https://");
+  return;
+ }
+
+ const newAsset={
+  id:Date.now(),
+  name,
+  category,
+  description,
+  link
+ };
+
+ assets.push(newAsset);
+
+ if(!saveStorage()){
+  assets.pop();
+  return;
+ }
+
+ document.getElementById("assetName").value="";
+ document.getElementById("assetDescription").value="";
+ document.getElementById("assetLink").value="";
+
+ document.getElementById("saveMessage").textContent=
+  "Collection berhasil disimpan!";
+
+ renderAdminAssets();
+ renderPublicAssets();
+
+}
+
+/* DELETE ASSET */
+
+function deleteAsset(id){
+
+ if(!confirm("Yakin ingin menghapus koleksi ini?"))return;
+
+ const oldAssets=assets;
+ assets=assets.filter(item=>item.id!==id);
+
+ if(!saveStorage()){
+  assets=oldAssets;
+  return;
+ }
+
+ renderAdminAssets();
+ renderPublicAssets();
+
+}
+
+/* ADMIN LIST */
+
+function renderAdminAssets(){
+
+ const box=document.getElementById("adminAssetList");
+ box.innerHTML="";
+
+ if(!assets.length){
+  box.innerHTML="<p class='admin-note'>Belum ada koleksi.</p>";
+  return;
+ }
+
+ assets.forEach(item=>{
+
+  const card=document.createElement("div");
+  card.className="admin-item";
+
+  const info=document.createElement("div");
+
+  const title=document.createElement("h4");
+  title.textContent=item.name;
+
+  const category=document.createElement("p");
+  category.textContent=item.category;
+
+  info.append(title,category);
+
+  const del=document.createElement("button");
+  del.className="delete-btn";
+  del.textContent="DELETE";
+  del.addEventListener("click",()=>deleteAsset(item.id));
+
+  card.append(info,del);
+  box.appendChild(card);
+
+ });
+
+}
+
+/* PUBLIC COLLECTION */
+
+function renderPublicAssets(){
+
+ const box=document.getElementById("publicAssetGrid");
+ box.innerHTML="";
+
+ let filtered=assets.filter(item=>{
+
+  const categoryMatch=
+   activeCategory==="All" || item.category===activeCategory;
+
+  const searchText=(
+   item.name+" "+item.category+" "+(item.description||"")
+  ).toLowerCase();
+
+  const searchMatch=searchText.includes(currentSearch.toLowerCase());
+
+  return categoryMatch && searchMatch;
+
+ });
+
+ document.getElementById("apkCount").textContent=
+  assets.filter(item=>item.category==="Android APK").length;
+
+ document.getElementById("webCount").textContent=
+  assets.filter(item=>item.category==="Websites").length;
+
+ document.getElementById("totalCount").textContent=assets.length;
+
+ if(!filtered.length){
+
+  const empty=document.createElement("div");
+  empty.className="empty";
+
+  const icon=document.createElement("div");
+  icon.className="empty-icon";
+  icon.textContent="✦";
+
+  const title=document.createElement("h3");
+  title.textContent=assets.length?
+   "No matching collection found":
+   "Your collection is waiting";
+
+  const description=document.createElement("p");
+  description.textContent=assets.length?
+   "Try another search or category.":
+   "Your applications and websites will appear here.";
+
+  empty.append(icon,title,description);
+  box.appendChild(empty);
+  return;
+
+ }
+
+ filtered.forEach(item=>{
+
+  const card=document.createElement("article");
+  card.className="asset-card";
+
+  const icon=document.createElement("div");
+  icon.className="asset-icon";
+  icon.textContent=item.category==="Android APK"?"◈":
+   item.category==="Websites"?"◎":"◇";
+
+  const title=document.createElement("h3");
+  title.textContent=item.name;
+
+  const category=document.createElement("span");
+  category.className="asset-category";
+  category.textContent=item.category;
+
+  const description=document.createElement("p");
+  description.textContent=item.description || "Digital asset collection.";
+
+  const link=document.createElement("a");
+  link.className="asset-open";
+  link.textContent="OPEN ASSET ↗";
+  link.href=validURL(item.link)?item.link:"#";
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+
+  card.append(icon,title,category,description,link);
+  box.appendChild(card);
+
+ });
+
+}
+
+/* SEARCH */
+
+function searchItems(){
+
+ currentSearch=document.getElementById("searchInput").value.trim();
+ renderPublicAssets();
+
+ document.getElementById("collection").scrollIntoView({
+  behavior:"smooth"
+ });
+
+}
+
+document.getElementById("searchInput")
+ .addEventListener("input",event=>{
+  currentSearch=event.target.value.trim();
+  renderPublicAssets();
+ });
+
+/* CATEGORY FILTER */
+
+document.querySelectorAll(".cat").forEach(button=>{
+
+ button.addEventListener("click",()=>{
+
+  document.querySelectorAll(".cat")
+   .forEach(item=>item.classList.remove("active"));
+
+  button.classList.add("active");
+
+  activeCategory=button.dataset.category;
+
+  renderPublicAssets();
+
+ });
+
+});
+
+/* INTRO */
+
+window.addEventListener("load",()=>{
+
+ const intro=document.getElementById("introScreen");
+
+ setTimeout(()=>{
+  intro.classList.add("hide");
+
+  setTimeout(()=>{
+   intro.remove();
+  },900);
+
+ },2800);
+
+});
+
+/* INITIAL RENDER */
+
+renderPublicAssets();
+
+</script>
+
+</body>
+</html>
